@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atención al Cliente - Censo de Alumbrado Público</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="atencion-page">
+    <header class="landing-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Censo de Alumbrado Público</h1>
+                <span>Atención al Cliente</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="dashboard.html" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Reportar luminaria
+            </a>
+            <a href="dashboard.html" class="btn-outline">
+                <i class="fa-solid fa-map"></i> Ver mapa
+            </a>
+        </div>
+    </header>
+
+    <main class="atencion-content">
+        <section class="atencion-intro">
+            <h2>¿Cómo podemos <span>ayudarte?</span></h2>
+            <p>
+                Si encontraste un problema con el sitio, datos incorrectos en el mapa o algo que debamos saber,
+                repórtalo aquí. También puedes contactarnos directamente.
+            </p>
+        </section>
+
+        <div class="atencion-layout">
+            <section class="atencion-main">
+                <h3 class="atencion-section-title">Reporta un problema específico</h3>
+
+                <div class="issue-cards">
+                    <button type="button" class="issue-card" data-report-type="problema_sitio_web">
+                        <span class="issue-card-icon issue-card-icon--warning">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </span>
+                        <div>
+                            <strong>Problema con el sitio web</strong>
+                            <p>Errores, fallos o cosas que no funcionan como deberían.</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right issue-card-arrow"></i>
+                    </button>
+
+                    <button type="button" class="issue-card" data-report-type="informacion_falsa">
+                        <span class="issue-card-icon issue-card-icon--info">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </span>
+                        <div>
+                            <strong>Información falsa o falta de actualización</strong>
+                            <p>Datos incorrectos o un área que necesita actualizarse.</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right issue-card-arrow"></i>
+                    </button>
+
+                    <button type="button" class="issue-card" data-report-type="otro">
+                        <span class="issue-card-icon issue-card-icon--other">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </span>
+                        <div>
+                            <strong>Otro</strong>
+                            <p>Algo más que quieras contarnos.</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right issue-card-arrow"></i>
+                    </button>
+                </div>
+            </section>
+
+            <aside class="contact-sidebar">
+                <div class="contact-sidebar-header">
+                    <h3>Contacta a nuestro equipo</h3>
+                    <p>Normalmente respondemos en 24 horas.</p>
+                </div>
+
+                <a href="mailto:CecyLumen@gmail.com?subject=Consulta%20-%20Censo%20de%20Alumbrado%20P%C3%BAblico" class="contact-card">
+                    <span class="contact-card-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <div>
+                        <small>CORREO</small>
+                        <strong>CecyLumen@gmail.com</strong>
+                    </div>
+                </a>
+
+                <a href="tel:+525648120617" class="contact-card">
+                    <span class="contact-card-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <div>
+                        <small>TELÉFONO</small>
+                        <strong>52 56 4812 0617</strong>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/525648120617" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-card-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+                    <div>
+                        <small>WHATSAPP</small>
+                        <strong>52 56 4812 0617</strong>
+                    </div>
+                </a>
+            </aside>
+        </div>
+    </main>
+
+    <div id="supportModalBackdrop" class="support-modal-backdrop" aria-hidden="true"></div>
+
+    <div id="supportModal" class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle" aria-hidden="true">
+        <form id="supportForm" class="support-modal-card">
+            <div class="support-modal-header">
+                <div>
+                    <h3 id="supportModalTitle">Reportar problema</h3>
+                    <p id="supportModalSubtitle" class="support-modal-subtitle"></p>
+                </div>
+                <button type="button" id="closeSupportModal" class="btn-close" aria-label="Cerrar formulario">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="form-field">
+                <label for="supportDescripcion">
+                    Descripción del problema <span class="required">*</span>
+                </label>
+                <textarea
+                    id="supportDescripcion"
+                    name="descripcion"
+                    rows="5"
+                    required
+                    minlength="10"
+                    placeholder="Describe el problema con el mayor detalle posible..."
+                ></textarea>
+            </div>
+
+            <div class="form-field" id="supportImageField">
+                <label for="supportImagen">
+                    Imagen <span id="supportImageRequired" class="required">*</span>
+                    <span id="supportImageOptional" class="field-optional hidden">(opcional)</span>
+                </label>
+                <label class="upload-area" for="supportImagen">
+                    <i class="fa-solid fa-camera"></i>
+                    <span id="supportUploadLabel">Haz clic para subir una captura o foto</span>
+                    <input type="file" id="supportImagen" name="imagen" accept="image/*" hidden>
+                </label>
+                <div id="supportImagePreview" class="image-preview hidden">
+                    <img id="supportPreviewImg" src="" alt="Vista previa de la imagen seleccionada">
+                    <button type="button" id="removeSupportImage" class="btn-remove-image">
+                        <i class="fa-solid fa-trash"></i> Quitar imagen
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelSupportForm" class="btn-cancel">Cancelar</button>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar reporte
+                </button>
+            </div>
+
+            <div id="supportFormMessage" class="success-message" aria-live="polite"></div>
+        </form>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/atencion.js"></script>
+</body>
+</html>

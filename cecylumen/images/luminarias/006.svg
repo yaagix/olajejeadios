@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Luminaria en Acceso CECYTEM">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#sky)"/>
+  <rect y="190" width="400" height="50" fill="#022c22"/>
+  <ellipse cx="200" cy="65" rx="100" ry="75" fill="url(#glow)"/>
+  <rect x="196" y="80" width="8" height="110" fill="#64748b"/>
+  <rect x="170" y="188" width="60" height="6" rx="3" fill="#475569"/>
+  <path d="M160 80 Q200 55 240 80 L230 95 Q200 75 170 95 Z" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
+  <circle cx="200" cy="68" r="20" fill="#dcfce7"/>
+  <text x="200" y="225" text-anchor="middle" fill="#94a3b8" font-family="Arial,sans-serif" font-size="12">Acceso CECYTEM · Ideal</text>
+</svg>

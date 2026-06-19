@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restablecer contraseña</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="login-container">
+        <form class="login-form hidden" id="resetForm">
+            <h2>Nueva contraseña</h2>
+            <p id="resetSubtitle">Elige una contraseña segura para tu cuenta.</p>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" required placeholder=" " minlength="6" autocomplete="new-password">
+                <label for="password">Nueva contraseña</label>
+                <i class="fa-solid fa-eye toggle-password"></i>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="password" id="confirmPassword" required placeholder=" " minlength="6" autocomplete="new-password">
+                <label for="confirmPassword">Confirmar contraseña</label>
+                <i class="fa-solid fa-eye toggle-password"></i>
+            </div>
+
+            <button type="submit" class="btn-login">Guardar nueva contraseña</button>
+            <div id="formErrorMessage" class="error-message" aria-live="polite"></div>
+            <div id="formSuccessMessage" class="success-message auth-success-message" aria-live="polite"></div>
+
+            <p class="footer-text"><a href="login.html">Ir a iniciar sesión</a></p>
+        </form>
+
+        <div class="login-form" id="resetLoading">
+            <h2>Verificando enlace…</h2>
+            <p>Espera un momento mientras validamos tu solicitud.</p>
+        </div>
+
+        <div class="login-form hidden" id="resetInvalid">
+            <h2>Enlace no válido</h2>
+            <p id="invalidMessage">Este enlace expiró o ya fue utilizado.</p>
+            <a href="olvide-contrasena.html" class="btn-login auth-link-button">Solicitar nuevo enlace</a>
+            <p class="footer-text"><a href="login.html">Volver a iniciar sesión</a></p>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/restablecer-contrasena.js"></script>
+</body>
+</html>

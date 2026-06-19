@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interactivo - Censo de Alumbrado Público</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="dashboard-page">
+    <header class="landing-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Censo de Alumbrado Público</h1>
+                <span>Mapa Interactivo</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button type="button" id="openReportForm" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Reportar luminaria
+            </button>
+            <a href="atencion.html" class="btn-outline">
+                <i class="fa-solid fa-arrow-left"></i> Atención al cliente
+            </a>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="dashboard-intro">
+            <h2>Estado de las <span>luminarias</span></h2>
+            <p>
+                Zona CECYTEM — Santa María Guadalupe las Torres, Cuautitlán Izcalli, Estado de México.
+                Haz clic en un puntero del mapa para ver los detalles.
+            </p>
+        </section>
+
+        <div class="dashboard-layout">
+            <div class="dashboard-map-column">
+                <div id="map" class="map-container" aria-label="Mapa interactivo de luminarias"></div>
+
+                <p id="reportModeHint" class="report-mode-hint hidden" aria-live="polite">
+                    <i class="fa-solid fa-hand-pointer"></i>
+                    Elige el estado en el formulario y haz clic en el mapa para colocar el puntero.
+                </p>
+
+                <div class="map-legend map-legend--static" role="list" aria-label="Leyenda de estados">
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-dot legend-dot--moderado"></span>
+                        Moderado / Mantenimiento (Naranja)
+                    </span>
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-dot legend-dot--critico"></span>
+                        Crítico (Rojo)
+                    </span>
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-dot legend-dot--ideal"></span>
+                        Ideal (Verde)
+                    </span>
+                </div>
+
+                <section class="zone-summary" aria-label="Resumen de la zona">
+                    <div class="zone-summary-header">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Resumen de la zona</h3>
+                        <p>CECYTEM — Santa María Guadalupe las Torres, Cuautitlán Izcalli</p>
+                    </div>
+                    <div class="zone-summary-stats">
+                        <div class="zone-stat zone-stat--total">
+                            <strong id="statTotal">0</strong>
+                            <span>Luminarias registradas</span>
+                        </div>
+                        <div class="zone-stat zone-stat--ideal">
+                            <strong id="statIdeal">0</strong>
+                            <span>Ideal (Verde)</span>
+                        </div>
+                        <div class="zone-stat zone-stat--moderado">
+                            <strong id="statModerado">0</strong>
+                            <span>Moderado (Naranja)</span>
+                        </div>
+                        <div class="zone-stat zone-stat--critico">
+                            <strong id="statCritico">0</strong>
+                            <span>Crítico (Rojo)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <article id="detalleMarcador" class="marker-detail hidden" aria-live="polite">
+                    <div class="marker-detail-header">
+                        <div>
+                            <span id="detalleEstadoBadge" class="status-badge">Moderado</span>
+                            <h3 id="detalleTitulo">Luminaria #000</h3>
+                        </div>
+                        <button type="button" id="cerrarDetalle" class="btn-close" aria-label="Cerrar detalle">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="marker-detail-image" id="detalleImagenContenedor">
+                        <img id="detalleImagen" class="marker-detail-photo hidden" alt="Foto de la luminaria">
+                        <i id="detalleImagenIcono" class="fa-solid fa-image"></i>
+                        <p id="detalleImagenTexto">Foto de la luminaria</p>
+                    </div>
+
+                    <div class="coords-grid">
+                        <div class="coord-box">
+                            <small>Latitud</small>
+                            <strong id="detalleLat">—</strong>
+                        </div>
+                        <div class="coord-box">
+                            <small>Longitud</small>
+                            <strong id="detalleLng">—</strong>
+                        </div>
+                    </div>
+
+                    <p class="marker-detail-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="detalleUbicacion">—</span>
+                    </p>
+                    <p id="detalleDescripcion" class="marker-detail-desc"></p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <aside id="reportFormPanel" class="report-form-panel" aria-hidden="true">
+        <form id="reportForm" class="report-form-card">
+            <div class="report-form-header">
+                <div>
+                    <h3>Reportar una luminaria</h3>
+                    <p class="form-subtitle">Marca la ubicación en el mapa y elige el estado de la luminaria.</p>
+                </div>
+                <button type="button" id="closeReportForm" class="btn-close" aria-label="Cerrar formulario">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="form-field">
+                <label for="ubicacion">Calle o ubicación <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input
+                        type="text"
+                        id="ubicacion"
+                        name="ubicacion"
+                        required
+                        readonly
+                        placeholder="Se llena al colocar un puntero en el mapa"
+                    >
+                </div>
+            </div>
+
+            <div id="mapLegend" class="report-estado-legend map-legend map-legend--report-mode" role="list" aria-label="Estado de la luminaria">
+                <span class="legend-item" role="listitem">
+                    <button type="button" class="legend-btn" data-estado="moderado" disabled aria-pressed="false">
+                        <span class="legend-dot legend-dot--moderado"></span>
+                        Moderado / Mantenimiento (Naranja)
+                    </button>
+                </span>
+                <span class="legend-item" role="listitem">
+                    <button type="button" class="legend-btn" data-estado="critico" disabled aria-pressed="false">
+                        <span class="legend-dot legend-dot--critico"></span>
+                        Crítico (Rojo)
+                    </button>
+                </span>
+                <span class="legend-item" role="listitem">
+                    <button type="button" class="legend-btn" data-estado="bueno" disabled aria-pressed="false">
+                        <span class="legend-dot legend-dot--ideal"></span>
+                        Ideal (Verde)
+                    </button>
+                </span>
+            </div>
+
+            <input type="hidden" id="latitud" name="latitud">
+            <input type="hidden" id="longitud" name="longitud">
+            <input type="hidden" id="estadoHidden" name="estado" value="">
+
+            <div class="form-field">
+                <label for="descripcion">Detalles de la luminaria <span class="required">*</span></label>
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    rows="4"
+                    required
+                    minlength="10"
+                    placeholder="Ej. Foco fundido, poste oxidado, cables expuestos, deterioro general..."
+                ></textarea>
+                <p class="field-hint">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Daños en el foco, poste, cableado o deterioro general.
+                </p>
+            </div>
+
+            <div class="form-field">
+                <label>Imagen (opcional)</label>
+                <label class="upload-area" for="imagenInput">
+                    <i class="fa-solid fa-camera"></i>
+                    <span id="uploadLabel">Haz clic para subir una foto de la luminaria</span>
+                    <input type="file" id="imagenInput" accept="image/*" hidden>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelReportForm" class="btn-cancel">Cancelar</button>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar reporte
+                </button>
+            </div>
+
+            <div id="formSuccessMessage" class="success-message" aria-live="polite"></div>
+        </form>
+    </aside>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

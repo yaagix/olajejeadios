@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="login-container">
+        <form class="login-form" id="forgotForm">
+            <h2>¿Olvidaste tu contraseña?</h2>
+            <p>Ingresa tu correo y te enviaremos un enlace para restablecerla.</p>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" required placeholder=" " autocomplete="email">
+                <label for="email">Correo Electrónico</label>
+            </div>
+
+            <button type="submit" class="btn-login">Enviar enlace de recuperación</button>
+            <div id="formErrorMessage" class="error-message" aria-live="polite"></div>
+            <div id="formSuccessMessage" class="success-message auth-success-message" aria-live="polite"></div>
+
+            <p class="footer-text">¿Recordaste tu contraseña? <a href="login.html">Inicia sesión</a></p>
+            <p class="back-home"><a href="index.html">&larr; Volver al inicio</a></p>
+        </form>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/olvide-contrasena.js"></script>
+</body>
+</html>
